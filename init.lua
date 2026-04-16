@@ -12,8 +12,12 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     os.exit(1)
   end
 end
+
 vim.opt.rtp:prepend(lazypath)
 vim.opt.clipboard="unnamedplus"
+vim.opt.number=true
+vim.opt.relativenumber=true
+vim.opt.cursorline=true
 
 require("core.options")
 require("lazy").setup("plugins")
